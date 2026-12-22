@@ -117,12 +117,12 @@ export default function App() {
         </div>
         <div className="flex items-center gap-3 text-slate-300">
           <a
-            href="https://alumnisignal.com/zh-CN/"
+            href="https://alumnisignal.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-cyan-300 transition-colors"
           >
-            《校友鉴》深报
+            《校友讯》深报
           </a>
           <span className="text-slate-600">|</span>
           <span className="text-indigo-300 font-semibold bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/30">
@@ -1139,7 +1139,7 @@ export default function App() {
             <div className="space-y-1.5 text-xs text-slate-400 leading-relaxed border-t border-slate-800/80 pt-3">
               <p>
                 <strong>公益互助与免责原则：</strong>
-                ViVouch 校友举荐（career.weiai.ai）为非营利性校友互助协作工具，对校友永久免费，严禁任何买卖内推码或付费优先交易。平台仅提供校友具名举荐与材料整理工具，不保证任何提交或面试录用结果，亦不提供移民法律意见。举荐系校友基于客观经历之独立见证，不构成任何连带担保。
+                ViVouch 校友举荐（alumnivouch.org）为非营利性校友互助协作工具，对校友永久免费，严禁任何买卖内推码或付费优先交易。平台仅提供校友具名举荐与材料整理工具，不保证任何提交或面试录用结果，亦不提供移民法律意见。举荐系校友基于客观经历之独立见证，不构成任何连带担保。
               </p>
             </div>
           </div>
@@ -1154,7 +1154,7 @@ export default function App() {
             <div className="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">
               VI
             </div>
-            <span className="text-slate-300 font-semibold">ViVouch 校友举荐 · career.weiai.ai</span>
+            <span className="text-slate-300 font-semibold">ViVouch 校友举荐 · alumnivouch.org</span>
             <span>
               © 2026{' '}
               <a
@@ -1170,7 +1170,7 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-4 text-[11px] font-mono">
-            <span>career.weiai.ai</span>
+            <span>alumnivouch.org</span>
             <span>·</span>
             <span>career.vi.fyi</span>
             <span>·</span>

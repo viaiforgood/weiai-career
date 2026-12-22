@@ -1,3 +1,12 @@
-# Specific domain redirects
-https://vivouch.weiai.ai/* https://career.weiai.ai/:splat 301!
-https://vivouch.vi.fyi/* https://career.weiai.ai/:splat 301!
+# Canonical domain redirects to https://alumnivouch.org
+https://www.alumnivouch.org/* https://alumnivouch.org/:splat 301!
+https://alumnivouch.com/* https://alumnivouch.org/:splat 301!
+https://www.alumnivouch.com/* https://alumnivouch.org/:splat 301!
+https://xiaoyoujian.org/* https://alumnivouch.org/:splat 301!
+https://www.xiaoyoujian.org/* https://alumnivouch.org/:splat 301!
+https://xiaoyoujian.com/* https://alumnivouch.org/:splat 301!
+https://www.xiaoyoujian.com/* https://alumnivouch.org/:splat 301!
+https://career.weiai.ai/* https://alumnivouch.org/:splat 301!
+https://vivouch.weiai.ai/* https://alumnivouch.org/:splat 301!
+https://vivouch.vi.fyi/* https://alumnivouch.org/:splat 301!
+https://career.zjuaanc.org/* https://alumnivouch.org/:splat 301!

@@ -8,21 +8,33 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script>
-      // Domain & Shortlink Auto-Routing
-      var host = window.location.hostname;
-      if (host === 'vivouch.weiai.ai' || host === 'vivouch.vi.fyi') {
-        window.location.replace('https://career.weiai.ai' + window.location.pathname + window.location.search);
-      } else if (
-        host === 'r.vi.fyi' || 
-        host === 'v.vi.fyi' || 
+      // Domain & Shortlink Auto-Routing Fallback
+      var host = window.location.hostname.toLowerCase();
+      if (
+        host === 'r.vi.fyi' ||
+        host === 'v.vi.fyi' ||
         host === 'refer.vi.fyi' ||
-        host === 'vouch.vi.fyi'
+        host === 'vouch.vi.fyi' ||
+        host === 'refer.weiai.ai'
       ) {
-        window.location.replace('https://career.weiai.ai/?role=referrer' + (window.location.search ? '&' + window.location.search.slice(1) : ''));
+        window.location.replace('https://alumnivouch.org/?role=referrer' + (window.location.search ? '&' + window.location.search.slice(1) : ''));
       } else if (host === 'c.vi.fyi' || host === 'career.vi.fyi') {
-        window.location.replace('https://career.weiai.ai/?role=seeker' + (window.location.search ? '&' + window.location.search.slice(1) : ''));
-      } else if (host.endsWith('vi.fyi')) {
-        window.location.replace('https://career.weiai.ai' + window.location.pathname + window.location.search);
+        window.location.replace('https://alumnivouch.org/?role=seeker' + (window.location.search ? '&' + window.location.search.slice(1) : ''));
+      } else if (
+        host === 'www.alumnivouch.org' ||
+        host === 'alumnivouch.com' ||
+        host === 'www.alumnivouch.com' ||
+        host === 'xiaoyoujian.org' ||
+        host === 'www.xiaoyoujian.org' ||
+        host === 'xiaoyoujian.com' ||
+        host === 'www.xiaoyoujian.com' ||
+        host === 'career.weiai.ai' ||
+        host === 'vivouch.weiai.ai' ||
+        host === 'vivouch.vi.fyi' ||
+        host === 'career.zjuaanc.org' ||
+        host.endsWith('.vi.fyi')
+      ) {
+        window.location.replace('https://alumnivouch.org' + window.location.pathname + window.location.search);
       }
     </script>
   </head>
