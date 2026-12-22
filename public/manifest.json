@@ -1,0 +1,27 @@
+{
+  "name": "校友荐 · Alumni Vouch",
+  "short_name": "Alumni Vouch",
+  "description": "有校友具名，才叫举荐 — Vouched by alumni. Submitted by them. Nonprofit alumni-vouched referral network.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050b18",
+  "theme_color": "#0B1D36",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -27,7 +27,46 @@ import {
   Zap,
   Share2,
   X,
+  Mail,
 } from 'lucide-react';
+import { SITE_CONFIG } from './config';
+
+function BrandMark({ className = 'w-10 h-10' }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 512 512"
+      role="img"
+      aria-label="校友荐 · Alumni Vouch"
+      className={className}
+    >
+      <rect width="512" height="512" rx="112" fill="#0B1D36" />
+      <rect
+        x="24"
+        y="24"
+        width="464"
+        height="464"
+        rx="92"
+        fill="none"
+        stroke="#C4A35A"
+        strokeOpacity="0.45"
+        strokeWidth="12"
+      />
+      <path
+        fill="#F8FAFC"
+        d="M256 90 L404 396 L342 396 L256 214 L170 396 L108 396 Z"
+      />
+      <path
+        fill="none"
+        stroke="#C4A35A"
+        strokeWidth="28"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M206 334 L244 372 L316 296"
+      />
+    </svg>
+  );
+}
 
 export default function App() {
   const { user, isAuthenticated, loginWithRedirect, logout } = useAuth0();
@@ -37,6 +76,8 @@ export default function App() {
   const [copiedText, setCopiedText] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submittedRole, setSubmittedRole] = useState<'referrer' | 'seeker'>('referrer');
+  const [submittedRefId, setSubmittedRefId] = useState('');
+  const [submittedMailto, setSubmittedMailto] = useState('');
 
   // Web of Trust simulation state
   const [vouchCount, setVouchCount] = useState<number>(2);
@@ -83,14 +124,32 @@ export default function App() {
   };
 
   const handleCopyVouchLink = () => {
-    navigator.clipboard.writeText('https://c.vi.fyi/vouch/zhang-cmu24');
+    navigator.clipboard.writeText(`${SITE_CONFIG.canonicalOrigin}/vouch/zhang-cmu24`);
     setVouchCopied(true);
     setTimeout(() => setVouchCopied(false), 2000);
+  };
+
+  const buildMailto = (subject: string, lines: string[]) => {
+    return `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
   };
 
   const handleReferrerSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!refCompany || !refEmail) return;
+    const ref = 'AV-REF-' + Math.floor(100000 + Math.random() * 900000);
+    setSubmittedRefId(ref);
+    setSubmittedMailto(
+      buildMailto(`[校友荐 · Alumni Vouch] 在职举荐人登记 ${refCompany} (${ref})`, [
+        `参考编号: ${ref}`,
+        `所在公司: ${refCompany}`,
+        `职位/方向: ${refTitle || '未填'}`,
+        `母校: ${refSchool || '未填'}`,
+        `每周接收上限: ${refQuota} 份`,
+        `邮箱: ${refEmail}`,
+        `微信: ${refWeChat || '未填'}`,
+        `候选人期望门槛: ${refRequirement || '未填'}`,
+      ])
+    );
     setSubmittedRole('referrer');
     setSubmitted(true);
   };
@@ -98,6 +157,23 @@ export default function App() {
   const handleSeekerSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!skSchool || !skEmail) return;
+    const ref = 'AV-SK-' + Math.floor(100000 + Math.random() * 900000);
+    setSubmittedRefId(ref);
+    setSubmittedMailto(
+      buildMailto(`[校友荐 · Alumni Vouch] 求职校友登记 ${skSchool} (${ref})`, [
+        `参考编号: ${ref}`,
+        `母校: ${skSchool}`,
+        `学历: ${skDegree}`,
+        `毕业/看机会年份: ${skGradYear}`,
+        `工作授权状态: ${skWorkAuth}`,
+        `目标公司: ${skTargetCompany || '未填'}`,
+        `岗位方向: ${skRole || '未填'}`,
+        `联系邮箱: ${skEmail}`,
+        `微信: ${skWeChat || '未填'}`,
+        `已有背书人: ${skVoucherInfo || '无'}`,
+        `申请校友会工单直通: ${skNeedCouncilFastTrack ? '是' : '否'}`,
+      ])
+    );
     setSubmittedRole('seeker');
     setSubmitted(true);
   };
@@ -105,91 +181,89 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#050b18] text-slate-100 flex flex-col font-sans selection:bg-indigo-500/30 selection:text-indigo-200">
       
-      {/* Top Notification Bar: The Trinity Matrix */}
-      <div className="bg-gradient-to-r from-[#070e22] via-[#0d1c3e] to-[#070e22] border-b border-indigo-500/30 px-4 py-2 text-xs text-indigo-200 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase">
-            三位一体生态
-          </span>
-          <span>
-            ViVouch 校友举荐 · 鉴其势 · 荐其才 · 创其业 · 纯公益互助
-          </span>
+      {/* Top Notification Bar: Trinity Ecosystem */}
+      <aside
+        aria-label="Trinity Ecosystem Switcher"
+        className="bg-gradient-to-r from-[#070e22] via-[#0d1c3e] to-[#070e22] border-b border-indigo-500/30 px-4 py-2 text-xs text-indigo-200"
+      >
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase whitespace-nowrap">
+              Trinity 校友生态
+            </span>
+            <span className="hidden md:inline text-slate-300">
+              校友讯 · 校友荐 · 校友创
+            </span>
+            <span className="hidden lg:inline text-indigo-200/80">
+              | Alumni Signal · Alumni Vouch · Alumni Foundry
+            </span>
+          </div>
+          <div className="flex items-center gap-3 text-slate-300">
+            <a
+              href={SITE_CONFIG.trinity.signal.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-cyan-300 transition-colors whitespace-nowrap"
+            >
+              校友讯 · Alumni Signal
+            </a>
+            <span className="text-slate-600">|</span>
+            <span className="text-indigo-300 font-semibold bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/30 whitespace-nowrap">
+              校友荐 · Alumni Vouch
+            </span>
+            <span className="text-slate-600">|</span>
+            <a
+              href={SITE_CONFIG.trinity.foundry.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-amber-300 transition-colors whitespace-nowrap"
+            >
+              校友创 · Alumni Foundry
+            </a>
+          </div>
         </div>
-        <div className="flex items-center gap-3 text-slate-300">
-          <a
-            href="https://alumnisignal.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-cyan-300 transition-colors"
-          >
-            《校友讯》深报
-          </a>
-          <span className="text-slate-600">|</span>
-          <span className="text-indigo-300 font-semibold bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/30">
-            《校友荐》求职 (Current)
-          </span>
-          <span className="text-slate-600">|</span>
-          <a
-            href="https://alumnifoundry.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-amber-300 transition-colors flex items-center"
-          >
-            《校友创》创业共创
-          </a>
-        </div>
-      </div>
+      </aside>
 
       {/* Main Navigation Header */}
       <header className="sticky top-0 z-40 bg-[#050b18]/90 backdrop-blur-xl border-b border-slate-800/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-3">
           {/* Logo Brand */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-cyan-400 flex items-center justify-center font-black text-white text-base shadow-lg shadow-indigo-500/25 border border-indigo-400/40">
-              VI
-            </div>
+          <a href="#" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+            <BrandMark className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform shrink-0" />
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-lg font-black tracking-tight text-white">ViVouch 校友举荐</span>
-                <span className="text-[10px] bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 px-1.5 py-0.5 rounded font-mono font-bold">
-                  ViVouch
+              <div className="flex items-baseline gap-1.5 whitespace-nowrap">
+                <span className="text-base sm:text-xl font-bold tracking-tight text-white group-hover:text-indigo-300 transition-colors">
+                  {SITE_CONFIG.brandZh}
+                </span>
+                <span className="text-sm sm:text-base font-medium text-amber-400">
+                  · {SITE_CONFIG.brandEn}
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400">
-                北美高校校友具名举荐与内推协作平台 ·{' '}
-                <a
-                  href="https://viaiforgood.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-slate-300 underline"
-                >
-                  VI AI for Good Foundation
-                </a>{' '}
-                × ZJUAA NC 联合发起
+              <p className="text-[11px] text-slate-400 hidden xl:block whitespace-nowrap">
+                {SITE_CONFIG.sloganZh}
               </p>
             </div>
-          </div>
+          </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-6 text-xs text-slate-300">
-            <a href="#features" className="hover:text-white transition-colors">平台优势</a>
-            <a href="#ai-demo" className="hover:text-white transition-colors">AI 分诊评语</a>
-            <a href="#web-of-trust" className="hover:text-cyan-300 transition-colors text-cyan-400 font-medium flex items-center gap-1">
-              <Shield className="w-3 h-3 text-cyan-400" />
-              <span>三度背书网</span>
+          <nav className="hidden lg:flex items-center gap-5 text-xs text-slate-300 shrink-0">
+            <a href="#ai-demo" className="hover:text-white transition-colors whitespace-nowrap">AI 分诊评语</a>
+            <a href="#web-of-trust" className="hover:text-cyan-300 transition-colors text-cyan-400 font-medium flex items-center gap-1 whitespace-nowrap">
+              <Shield className="w-3 h-3 text-cyan-400 shrink-0" />
+              <span>经历佐证网</span>
             </a>
-            <a href="#workflow" className="hover:text-white transition-colors">五态流转</a>
-            <a href="#intake" className="hover:text-white transition-colors font-semibold text-indigo-300">内测报名</a>
-            <a href="#compliance" className="hover:text-white transition-colors">风控合规</a>
+            <a href="#workflow" className="hover:text-white transition-colors whitespace-nowrap">五态流转</a>
+            <a href="#intake" className="hover:text-white transition-colors font-semibold text-indigo-300 whitespace-nowrap">内测报名</a>
+            <a href="#compliance" className="hover:text-white transition-colors whitespace-nowrap">风控合规</a>
           </nav>
 
           {/* Ecosystem & Auth Buttons */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href="https://account.weiai.ai"
               target="_blank"
               rel="noreferrer"
-              className="hidden sm:flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs hover:border-slate-700 transition-colors"
+              className="hidden sm:flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs hover:border-slate-700 transition-colors whitespace-nowrap"
             >
               <span>个人中心</span>
               <ExternalLink className="w-3 h-3 text-slate-500" />
@@ -200,7 +274,7 @@ export default function App() {
                 <span className="text-xs text-indigo-300 font-mono hidden sm:inline">{user?.email}</span>
                 <button
                   onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}
-                  className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
+                  className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold whitespace-nowrap"
                 >
                   退出
                 </button>
@@ -208,7 +282,7 @@ export default function App() {
             ) : (
               <button
                 onClick={() => loginWithRedirect()}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white text-xs font-bold shadow-md shadow-indigo-500/20 transition-all active:scale-95"
+                className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white text-xs font-bold shadow-md shadow-indigo-500/20 transition-all active:scale-95 whitespace-nowrap"
               >
                 SSO 登录
               </button>
@@ -244,17 +318,27 @@ export default function App() {
             </span>
           </div>
 
-          {/* Headline */}
+          {/* Headline & Canonical Masthead */}
           <div className="space-y-4 max-w-3xl mx-auto">
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
-              有校友具名，才叫举荐<br />
-              <span className="bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-300 bg-clip-text text-transparent">
-                学长具名 · 拒绝海投 · 1 对 1 纯净直推
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
+              <span className="block">{SITE_CONFIG.brandZh}</span>
+              <span className="block mt-1 text-2xl sm:text-3xl lg:text-4xl font-serif font-semibold text-amber-300 tracking-normal">
+                {SITE_CONFIG.brandEn}
               </span>
             </h1>
+            <div className="space-y-1.5">
+              <p className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-indigo-300 via-cyan-200 to-amber-200 bg-clip-text text-transparent">
+                {SITE_CONFIG.sloganZh}
+              </p>
+              <p
+                className="text-base sm:text-lg italic text-amber-200/85"
+                style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+              >
+                {SITE_CONFIG.sloganEn}
+              </p>
+            </div>
             <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              让真实的了解，连接下一次机会。汇聚 Google、Meta、OpenAI、微软、Apple 及量化名企在职校友。<br />
-              <span className="text-indigo-300 font-medium">15 分钟短效预签名 · 简历绝不用于模型预训练</span> · 替举荐人生成 150 字 Workday 推荐评语。
+              学长具名 · 拒绝海投 · 1 对 1 纯净直推。汇聚 Google、Meta、OpenAI、微软、Apple 及前沿科技企业在职校友，通过客观经历佐证与 AI 一页分诊卡，让真实的了解连接下一次机会。
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-400 pt-1">
               <span className="inline-flex items-center gap-1 text-emerald-400 font-medium">
@@ -265,8 +349,8 @@ export default function App() {
                 <Shield className="w-3.5 h-3.5" /> 15 秒客观经历确认（非连带人格担保）
               </span>
               <span className="text-slate-600 hidden sm:inline">·</span>
-              <span className="inline-flex items-center gap-1 text-purple-300 font-medium">
-                <Sparkles className="w-3.5 h-3.5" /> Vouched by alumni. Submitted by them.
+              <span className="inline-flex items-center gap-1 text-amber-300 font-mono">
+                {SITE_CONFIG.canonicalHost}
               </span>
             </div>
           </div>
@@ -810,20 +894,31 @@ export default function App() {
                   <div className="w-16 h-16 rounded-3xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <h3 className="text-lg font-bold text-white">
-                      {submittedRole === 'referrer' ? '引路人席位登记成功！' : '求职校友预约排队成功！'}
+                      {submittedRole === 'referrer' ? '引路人登记表已生成' : '求职校友预约表已生成'}
                     </h3>
-                    <p className="text-xs text-slate-300 max-w-sm mx-auto">
-                      感谢您的支持！校友会工作组将在 48 小时内核验信息，并通过微信或邮件将封闭内测凭证与首批名单同步给您。
+                    <p className="text-xs text-slate-300 max-w-md mx-auto leading-relaxed">
+                      参考编号：<span className="font-mono text-amber-300 font-bold">{submittedRefId}</span>。
+                      请点击下方按钮通过邮件直接发送给校友荐工作组，或关注微信公众号{' '}
+                      <span className="font-mono text-indigo-300">{SITE_CONFIG.wechatOfficialAccount}</span> 备注编号建联。
                     </p>
                   </div>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-indigo-300 transition-colors"
-                  >
-                    返回再次登记
-                  </button>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <a
+                      href={submittedMailto}
+                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-xs font-bold text-white inline-flex items-center gap-1.5 shadow-lg shadow-indigo-500/25"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      一键通过邮件发送登记表
+                    </a>
+                    <button
+                      onClick={() => setSubmitted(false)}
+                      className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-indigo-300 transition-colors"
+                    >
+                      返回修改
+                    </button>
+                  </div>
                 </div>
               ) : activeTab === 'referrer' ? (
                 /* Referrer Form */
@@ -1091,27 +1186,27 @@ export default function App() {
           <div className="p-6 rounded-3xl bg-slate-950/80 border border-slate-800 space-y-4">
             <div className="flex items-center gap-2 text-rose-400 font-bold text-sm">
               <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>严正合规底线、数据安全与隐私主权 (Security, Privacy & Compliance)</span>
+              <span>严正合规底线、数据安全与内测期隐私架构标准 (Security, Privacy &amp; Compliance)</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
               <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
                 <div className="flex items-center gap-1.5 font-bold text-indigo-300">
                   <Shield className="w-3.5 h-3.5 text-indigo-400" />
-                  <span>数据库多级容灾与异地备份</span>
+                  <span>数据最小化与持久化备份设计（内测架构）</span>
                 </div>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  结构化数据连续 WAL 归档支持 30 天任意时间点恢复（PITR）；每日凌晨全量加密快照异地跨云归档（AWS S3 Glacier 冷备），定期自动化灾备演练。
+                  当前页面为封闭内测登记入口，不直接托管简历文件；正式内测工作台上线前将落地加密关系数据库备份与审计日志，确保核心记录可追溯与可恢复。
                 </p>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
                 <div className="flex items-center gap-1.5 font-bold text-cyan-300">
                   <Lock className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>简历 15 分钟短效预签名授权</span>
+                  <span>简历 15 分钟短效预签名访问设计</span>
                 </div>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  简历存放于私有 Cloudflare R2 加密存储池，仅对授权在职内推人生成 15 分钟临时单次预签名链接，绝无公开静态 URL，防御网络抓取与遍历。
+                  正式内测启用简历上传后，简历文件将存放于私有对象存储，仅对授权在职内推人签发 15 分钟临时短效访问链接，杜绝公开静态 URL 与遍历抓取。
                 </p>
               </div>
 
@@ -1121,17 +1216,17 @@ export default function App() {
                   <span>严禁 AI 大模型预训练语料</span>
                 </div>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  AI 分诊与推荐语生成均签署商业级 Zero-Data-Retention SLA 协议。求职者简历与项目经历数据<strong>绝不流入公共大模型预训练语料库</strong>。
+                  AI 分诊与评语辅助功能仅在启用零数据留存（Zero-Data-Retention）API 配置下运行，求职者简历与项目经历<strong>绝不用于任何公共大模型训练</strong>。
                 </p>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
                 <div className="flex items-center gap-1.5 font-bold text-amber-300">
                   <Zap className="w-3.5 h-3.5 text-amber-400" />
-                  <span>数据被遗忘权与一键销毁</span>
+                  <span>数据被遗忘权与随时删除</span>
                 </div>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  求职校友享有完整数据主权，可随时在后台一键撤回授权或物理抹除简历档案；系统严格遵守 EEOC 反歧视规范，底表禁止采集国籍、种族等受保护特征。
+                  求职校友享有完整数据主权，可随时撤回授权并要求彻底删除所有登记与简历档案；系统严格遵守 EEOC 反歧视原则，不采集种族、宗教等受保护特征。
                 </p>
               </div>
             </div>
@@ -1139,7 +1234,7 @@ export default function App() {
             <div className="space-y-1.5 text-xs text-slate-400 leading-relaxed border-t border-slate-800/80 pt-3">
               <p>
                 <strong>公益互助与免责原则：</strong>
-                ViVouch 校友举荐（alumnivouch.org）为非营利性校友互助协作工具，对校友永久免费，严禁任何买卖内推码或付费优先交易。平台仅提供校友具名举荐与材料整理工具，不保证任何提交或面试录用结果，亦不提供移民法律意见。举荐系校友基于客观经历之独立见证，不构成任何连带担保。
+                {SITE_CONFIG.brandFull}（{SITE_CONFIG.canonicalHost}）为非营利性校友互助协作工具，对校友永久免费，严禁任何买卖内推码或付费优先交易。平台仅提供校友具名举荐与材料整理工具，不保证任何提交或面试录用结果，亦不提供移民法律意见。举荐系校友基于客观经历之独立见证，不构成任何连带担保。
               </p>
             </div>
           </div>
@@ -1148,35 +1243,56 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 py-8 bg-[#040813] text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">
-              VI
+      <footer className="border-t border-slate-800/80 py-10 bg-[#040813] text-xs text-slate-500">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <BrandMark className="w-8 h-8 rounded-lg shrink-0" />
+              <div>
+                <div className="text-slate-200 font-bold">{SITE_CONFIG.brandFull}</div>
+                <div className="text-[11px] text-amber-300/90">
+                  {SITE_CONFIG.sloganZh} · {SITE_CONFIG.sloganEn}
+                </div>
+              </div>
             </div>
-            <span className="text-slate-300 font-semibold">ViVouch 校友举荐 · alumnivouch.org</span>
-            <span>
-              © 2026{' '}
+
+            <div className="flex flex-wrap items-center gap-3 text-[11px]">
+              <span className="text-slate-400 font-semibold">Trinity:</span>
+              <a href={SITE_CONFIG.trinity.signal.url} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300 transition-colors">
+                校友讯 · Alumni Signal
+              </a>
+              <span>·</span>
+              <a href={SITE_CONFIG.trinity.vouch.url} className="text-indigo-300 font-semibold">
+                校友荐 · Alumni Vouch
+              </a>
+              <span>·</span>
+              <a href={SITE_CONFIG.trinity.foundry.url} target="_blank" rel="noopener noreferrer" className="hover:text-amber-300 transition-colors">
+                校友创 · Alumni Foundry
+              </a>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px]">
+            <div>
+              © 2026 {SITE_CONFIG.brandFull}.{' '}
               <a
                 href="https://viaiforgood.org"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-slate-300 underline"
+                className="text-slate-300 hover:underline"
               >
-                VI AI for Good Foundation
+                VI AI for Good Foundation (501(c)(3))
               </a>{' '}
-              & ZJUAA NC. All rights reserved.
-            </span>
-          </div>
+              × ZJUAA NC. All rights reserved.
+            </div>
 
-          <div className="flex items-center gap-4 text-[11px] font-mono">
-            <span>alumnivouch.org</span>
-            <span>·</span>
-            <span>career.vi.fyi</span>
-            <span>·</span>
-            <span>c.vi.fyi (Seekers)</span>
-            <span>·</span>
-            <span>v.vi.fyi / r.vi.fyi (Referrers)</span>
+            <div className="flex flex-wrap items-center gap-3 font-mono">
+              <span>{SITE_CONFIG.canonicalHost}</span>
+              <span>·</span>
+              <span>c.vi.fyi (Seekers)</span>
+              <span>·</span>
+              <span>v.vi.fyi / r.vi.fyi (Referrers)</span>
+            </div>
           </div>
         </div>
       </footer>
@@ -1204,11 +1320,9 @@ export default function App() {
             <div className="bg-[#0b1428] p-5 rounded-2xl border border-slate-700/80 space-y-4 shadow-inner">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center font-black text-white text-xs">
-                    VI
-                  </div>
+                  <BrandMark className="w-8 h-8 rounded-lg shrink-0" />
                   <div>
-                    <div className="text-xs font-bold text-white">ViVouch 校友举荐 · 校友经历佐证邀请</div>
+                    <div className="text-xs font-bold text-white">{SITE_CONFIG.brandFull} · 校友经历佐证邀请</div>
                     <div className="text-[10px] text-slate-400">
                       唯爱智能公益基金会 (VI AI for Good Foundation) × 北美浙江大学校友会北卡分会 联合认证生态
                     </div>
@@ -1232,7 +1346,7 @@ export default function App() {
               </div>
 
               <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-slate-300 italic">
-                “学长学姐好！我正在申请 ViVouch 校友举荐协作通道，诚邀曾共同做过项目或共事的前辈为我出具一份客观经历佐证（仅需确认事实，无连带风险），非常感谢您的提携！”
+                “学长学姐好！我正在申请 校友荐（Alumni Vouch）协作通道，诚邀曾共同做过项目或共事的前辈为我出具一份客观经历佐证（仅需确认事实，无连带风险），非常感谢您的提携！”
               </div>
 
               <div className="text-[11px] text-slate-400 space-y-1 bg-slate-900/60 p-2.5 rounded-xl">
@@ -1243,8 +1357,8 @@ export default function App() {
               </div>
 
               <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs font-mono text-cyan-300">
-                <span className="truncate mr-2">https://c.vi.fyi/vouch/zhang-cmu24</span>
-                <span className="text-[10px] text-slate-500 shrink-0">专属短链</span>
+                <span className="truncate mr-2">{SITE_CONFIG.canonicalOrigin}/vouch/zhang-cmu24</span>
+                <span className="text-[10px] text-slate-500 shrink-0">示例链接</span>
               </div>
             </div>
 

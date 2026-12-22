@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="校友荐 · Alumni Vouch">
+  <rect width="512" height="512" rx="112" fill="#0B1D36"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#C4A35A" stroke-opacity="0.45" stroke-width="10"/>
+  <!-- Architectural A + Gold Vouch Chevron/Check (Trinity Family) -->
+  <path fill="#F8FAFC" d="M256 90 L404 396 L342 396 L256 214 L170 396 L108 396 Z"/>
+  <path fill="none" stroke="#C4A35A" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" d="M206 334 L244 372 L316 296"/>
+</svg>

@@ -1,7 +1,7 @@
 {
-  "name": "weiai-career",
-  "version": "1.0.0",
-  "description": "ViVouch 校友举荐 - 北美高校校友具名举荐与内推协作平台 by VI AI for Good Foundation & ZJUAA NC.",
+  "name": "alumni-vouch",
+  "version": "2.0.0",
+  "description": "校友荐 · Alumni Vouch — 有校友具名，才叫举荐 | Vouched by alumni. Submitted by them. Nonprofit alumni-vouched referral collaboration network.",
   "homepage": "https://alumnivouch.org",
   "type": "module",
   "scripts": {
