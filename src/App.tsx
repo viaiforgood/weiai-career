@@ -130,12 +130,12 @@ export default function App() {
           </span>
           <span className="text-slate-600">|</span>
           <a
-            href="https://found.vi.fyi"
+            href="https://alumnifoundry.org/"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-amber-300 transition-colors flex items-center"
           >
-            《校友创》创投
+            《校友创》创业共创
           </a>
         </div>
       </div>

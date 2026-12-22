@@ -13,7 +13,7 @@ export async function onRequest(context) {
     return context.next();
   }
 
-  // 1. ViFound / Founders shortlinks (Redirect to ViFound platform)
+  // 1. Alumni Foundry legacy shortlinks -> 301 canonical alumnifoundry.org
   if (
     host === 'found.vi.fyi' ||
     host === 'f.vi.fyi' ||
@@ -21,8 +21,8 @@ export async function onRequest(context) {
     host === 'vc.vi.fyi' ||
     host === 'vifound.vi.fyi'
   ) {
-    const targetUrl = new URL(url.pathname + url.search, 'https://vifound.pages.dev');
-    return Response.redirect(targetUrl.toString(), 302);
+    const targetUrl = new URL(url.pathname + url.search, 'https://alumnifoundry.org');
+    return Response.redirect(targetUrl.toString(), 301);
   }
 
   // 2. Referrer / Voucher shortlinks
