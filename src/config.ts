@@ -8,13 +8,13 @@ export const SITE_CONFIG = {
   brandFull: '校友荐 · Alumni Vouch',
   sloganZh: '有校友具名，才叫举荐',
   sloganEn: 'Vouched by alumni. Submitted by them.',
-  contactEmail: 'michael@alumnisignal.com',
+  contactEmail: 'michael@alumnivouch.org',
   wechatOfficialAccount: 'agentalliance',
   trinity: {
     signal: {
       zh: '校友讯',
       en: 'Alumni Signal',
-      url: 'https://alumnisignal.com/',
+      url: 'https://alumnisignal.org/',
     },
     vouch: {
       zh: '校友荐',
