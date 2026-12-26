@@ -1287,11 +1287,19 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 font-mono">
+              <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-indigo-300 hover:underline">
+                {SITE_CONFIG.contactEmail}
+              </a>
+              <span>·</span>
+              <a href={`mailto:${SITE_CONFIG.backupEmail}`} className="text-slate-400 hover:text-slate-200 hover:underline" title="Backup Email">
+                {SITE_CONFIG.backupEmail}
+              </a>
+              <span>·</span>
               <span>{SITE_CONFIG.canonicalHost}</span>
               <span>·</span>
-              <span>c.vi.fyi (Seekers)</span>
+              <span>c.vi.fyi</span>
               <span>·</span>
-              <span>v.vi.fyi / r.vi.fyi (Referrers)</span>
+              <span>v.vi.fyi</span>
             </div>
           </div>
         </div>

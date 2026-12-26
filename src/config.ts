@@ -9,6 +9,7 @@ export const SITE_CONFIG = {
   sloganZh: '有校友具名，才叫举荐',
   sloganEn: 'Vouched by alumni. Submitted by them.',
   contactEmail: 'michael@alumnivouch.org',
+  backupEmail: 'alumnivouch@gmail.com',
   wechatOfficialAccount: 'agentalliance',
   trinity: {
     signal: {
